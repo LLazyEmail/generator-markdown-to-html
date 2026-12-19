@@ -36,10 +36,16 @@ export interface MarkdownToHtmlOptions {
 
 /**
  * remark plugin that merges `attributes` into the properties of every link.
+ *
+ * Inline links (`[text](url)`) are mdast `link` nodes, while reference-style
+ * links (`[text][ref]`, `[ref][]`, `[ref]`) are `linkReference` nodes, so both
+ * are visited. `remark-rehype` copies `data.hProperties` onto the `<a>` element
+ * it creates for a resolved reference. An unresolved reference is rendered as
+ * plain text, so its `hProperties` are simply ignored.
  */
 const remarkLinkAttributes = (attributes: Record<string, unknown>) => {
   return (tree: any) => {
-    visit(tree, 'link', (node: any) => {
+    visit(tree, ['link', 'linkReference'], (node: any) => {
       const data = node.data || (node.data = {});
       data.hProperties = { ...(data.hProperties || {}), ...attributes };
     });
