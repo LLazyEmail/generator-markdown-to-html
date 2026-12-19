@@ -104,3 +104,8 @@ GitHub Actions runs on every push and pull request to `master`/`main`:
 3. The **Publish** workflow verifies the tag matches `package.json`, runs the
    type check, tests and build, and publishes to npm with provenance. It needs
    an `NPM_TOKEN` repository secret.
+
+## For AI agents
+
+See [AGENTS.md](AGENTS.md) for a guide to the repository layout, architecture,
+build/test commands, CI and the release process.
